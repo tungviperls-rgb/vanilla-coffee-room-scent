@@ -1,34 +1,29 @@
 #!/usr/bin/env python3
-"""Write the winning vanilla-coffee room scent recipe to entry.txt.
+"""Write the winning vanilla-coffee room scent recipe (v2) to entry.txt.
 
-The recipe was selected from twelve internally competing variants
-(simmer pot, dry sachet, baked tray, salt diffuser, gel jar, reed
-jar, radiator bowl, potpourri bowl, espresso steam, cocoa simmer,
-orange-cardamom simmer, and vanilla-sugar warmer). The simmer pot
-below won on balanced luxury aroma and reproducibility.
+Selected from twelve internally competing variants (see variants.md).
+Unlike v1's water simmer pot, the winner uses dry heat: coarse salt
+heated on a tray acts as a warmth reservoir and scent carrier, whole
+coffee beans are dry-toasted and lightly crushed, and a split vanilla
+pod plus vanilla sugar bloom first before the coffee follows. The
+mixture can be refreshed the next day by reheating.
 """
 
 import os
 import stat
 
-ENTRY = """Velvet Vanilla Coffee Simmer
+ENTRY = """Toasted Vanilla-Coffee Salt
 
-Ingredients: 750 ml water; 2 tbsp (12 g) coarse ground coffee;
-2 tsp vanilla extract; 1 tbsp (12 g) brown sugar; 1 cinnamon stick;
-2 strips orange peel (10 g); 1 tsp cocoa; 1 crushed cardamom pod.
+Ingredients: 200 g coarse salt; 40 g whole coffee beans; 1 vanilla pod, split, scraped; 2 tsp vanilla sugar; 1 tsp cocoa; 1/2 tsp cinnamon; 2 strips orange peel.
 
-1. Put everything in a small saucepan. Heat to 85-90 C, just below
-simmering; do not boil, or the coffee turns bitter.
-2. Hold 25 minutes. If the level drops by a third, top up with
-100 ml hot water.
-3. Rest off the heat 5 minutes, pour into a heatproof bowl, and set
-in the room. After 2 hours, stir in 1 tsp vanilla to refresh.
+1. Heat salt on a tray at 120 C, 15 minutes.
+2. Toast beans, cocoa and cinnamon in a dry pan over medium heat, 3 minutes, shaking, until glossy. Crush beans lightly.
+3. Tip hot salt into a wide ceramic bowl; fold in beans, vanilla seeds and pod, vanilla sugar and peel. Rest 10 minutes: vanilla blooms first, coffee follows.
+4. Stir hourly. Next day, refresh: reheat 10 minutes at 120 C, add 1 tsp vanilla sugar.
 
-Scent: warm espresso softened by vanilla cream, cocoa and cinnamon,
-lifted by clean orange peel.
+Scent: toasted espresso, warm vanilla cream, cocoa, cinnamon, bright orange edge.
 
-Room scent only. Not for skin. No flammable solvents. Keep from
-children, pets and open flames; never leave heating unattended.
+Room scent only, not for skin. No flammable solvents. Hot salt burns; keep from children/pets.
 """
 
 
