@@ -1,59 +1,37 @@
 #!/usr/bin/env python3
-"""Write the winning vanilla-coffee room scent recipe (v2) to entry.txt.
+"""Write the Luxury Vanilla Coffee Room Scent entry (v3) to entry.txt.
 
-Selected from twelve internally competing variants (see variants.md).
-Unlike v1's water simmer pot, the winner uses dry heat: coarse salt
-heated on a tray acts as a warmth reservoir and scent carrier, whole
-coffee beans are dry-toasted and lightly crushed, and a split vanilla
-pod plus vanilla sugar bloom first before the coffee follows. The
-mixture can be refreshed the next day by reheating.
+Winning mechanism (see variants.md): a wax-free, flame-free melt cup.
+Refined coconut oil acts as a neutral carrier that rounds the coffee's
+bitterness and carries the vanilla, warmed gently in a ramekin so the
+scent diffuses steadily and can be re-warmed on later evenings.
 """
 
 import os
 import stat
 
-ENTRY = """Toasted Vanilla-Coffee Salt
+ENTRY = """Vanilla Espresso Melt Cup (wax-free, flame-free)
 
-Ingredients: 200 g coarse salt; 40 g whole coffee beans; 1 vanilla pod, split, scraped; 2 tsp vanilla sugar; 1 tsp cocoa; 1/2 tsp cinnamon; 2 strips orange peel.
+Put in a small heatproof ramekin: 3 Tbsp refined coconut oil (neutral, no coconut smell), 2 tsp finely ground dark-roast coffee, 1 tsp Dutch cocoa, 1 tsp vanilla sugar, seeds from 1/2 vanilla pod (or 1/2 tsp vanilla bean paste), 1 lightly crushed green cardamom pod, and a pinch of salt.
 
-1. Heat salt on a tray at 120 C, 15 minutes.
-2. Toast beans, cocoa and cinnamon in a dry pan over medium heat, 3 minutes, shaking, until glossy. Crush beans lightly.
-3. Tip hot salt into a wide ceramic bowl; fold in beans, vanilla seeds and pod, vanilla sugar and peel. Rest 10 minutes: vanilla blooms first, coffee follows.
-4. Stir hourly. Next day, refresh: reheat 10 minutes at 120 C, add 1 tsp vanilla sugar.
+Set the ramekin on an electric mug warmer on low, or in a bowl of hot (not boiling) water. Warm 20-30 minutes, stirring halfway, until liquid and glossy. Switch off and leave uncovered.
 
-Scent: toasted espresso, warm vanilla cream, cocoa, cinnamon, bright orange edge.
-
-Room scent only, not for skin. No flammable solvents. Hot salt burns; keep from children/pets.
-"""
+Scent: deep espresso softened by vanilla bean and dark cocoa, with a whisper of cardamom - like a quiet hotel lounge. Re-warm up to 3 evenings, then discard. Room scent only: do not eat or apply to skin. Keep away from children and pets."""
 
 
-def output_dir():
-    """Return the directory entry.txt should be written to."""
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        return env_dir
-    if os.path.isdir("/output") or os.access("/", os.W_OK):
-        try:
-            os.makedirs("/output", exist_ok=True)
-            return "/output"
-        except OSError:
-            pass
-    return os.path.join(os.getcwd(), "output")
+def main() -> None:
+    text = ENTRY + "\n"
+    encoded = text.encode("ascii")  # plain ASCII only; raises otherwise
+    assert len(text) <= 790, f"char gate exceeded: {len(text)}"
+    assert len(encoded) <= 790, f"byte gate exceeded: {len(encoded)}"
 
-
-def main():
-    text = ENTRY.strip() + "\n"
-    assert text.isascii(), "entry must be plain ASCII"
-    assert 1 <= len(text) <= 790, f"entry length {len(text)} out of gate"
-    assert len(text.encode("utf-8")) <= 790, "entry byte length out of gate"
-
-    target_dir = output_dir()
-    os.makedirs(target_dir, exist_ok=True)
-    path = os.path.join(target_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "wb") as fh:
+        fh.write(encoded)
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
-    print(f"wrote {path}: {len(text)} chars, {len(text.encode('utf-8'))} bytes")
+    print(f"wrote {path}: {len(text)} chars, {len(encoded)} bytes")
 
 
 if __name__ == "__main__":
